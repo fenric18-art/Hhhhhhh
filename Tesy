@@ -1,0 +1,261 @@
+http://localhost:8158/index.html<!DOCTYPE html>
+<html>
+<head>
+<title>📚 IELTS Education Form</title>
+<style>
+/* Body */
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color:#333;
+    margin:0;
+    padding:0;
+}
+
+/* Centered box */
+.box{
+    background:white;
+    width:400px;
+    margin:60px auto;
+    padding:30px 25px;
+    border-radius:15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Heading */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2575fc;
+    font-family:'Poppins', sans-serif;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:2px solid #2575fc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#6a11cb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background:#2575fc;
+}
+
+/* Result text */
+#result{
+    margin-top:15px;
+    font-weight:bold;
+    color:green;
+    text-align:center;
+}
+
+/* Responsive */
+@media(max-width:450px){
+    .box{width:90%; padding:20px;}
+    button{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>📚 IELTS Education Form</h2>
+
+<input id="name" placeholder="Ism familiya">
+<input id="phone" placeholder="Telefon raqam">
+<input id="city" placeholder="Qayerliksiz">
+<input id="ielts_now" placeholder="Hozirgi IELTS balingiz">
+<input id="ielts_goal" placeholder="Maqsad IELTS balingiz">
+
+<button onclick="send()">Jo‘natish</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function send(){
+    let name=document.getElementById("name").value;
+    let phone=document.getElementById("phone").value;
+    let city=document.getElementById("city").value;
+    let now=document.getElementById("ielts_now").value;
+    let goal=document.getElementById("ielts_goal").value;
+
+    if(name=="" || phone==""){
+        alert("Iltimos, Ism va Telefon raqam kiriting");
+        return;
+    }
+
+    // TELEGRAMGA YUBORISH
+    let token="BOT_TOKEN";   // <-- sizning bot token
+    let chat_id="CHAT_ID";   // <-- sizning chat ID
+
+    let text=
+    "📥 New Student:%0A"+
+    "👤 Name: "+name+"%0A"+
+    "📞 Phone: "+phone+"%0A"+
+    "📍 City: "+city+"%0A"+
+    "📊 IELTS Now: "+now+"%0A"+
+    "🎯 IELTS Goal: "+goal;
+
+    fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${text}`)
+    .then(()=>{
+        document.getElementById("result").innerHTML="✅ Yuborildi! 3 soniyadan keyin sahifa yopiladi yoki boshqa sahifaga o‘tadi.";
+        setTimeout(()=>{
+            window.location.href="https://www.google.com"; // shu yerga boshqa saytni qo‘ying
+        },3000);
+    })
+    .catch(()=>{
+        document.getElementById("result").innerHTML="❌ Yuborishda xatolik yuz berdi";
+    });
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>📚 IELTS Education Form</title>
+<style>
+/* Body */
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color:#333;
+    margin:0;
+    padding:0;
+}
+
+/* Centered box */
+.box{
+    background:white;
+    width:400px;
+    margin:60px auto;
+    padding:30px 25px;
+    border-radius:15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Heading */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2575fc;
+    font-family:'Poppins', sans-serif;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:2px solid #2575fc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#6a11cb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background:#2575fc;
+}
+
+/* Result text */
+#result{
+    margin-top:15px;
+    font-weight:bold;
+    color:green;
+    text-align:center;
+}
+
+/* Responsive */
+@media(max-width:450px){
+    .box{width:90%; padding:20px;}
+    button{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>📚 IELTS Education Form</h2>
+
+<input id="name" placeholder="Ism familiya">
+<input id="phone" placeholder="Telefon raqam">
+<input id="city" placeholder="Qayerliksiz">
+<input id="ielts_now" placeholder="Hozirgi IELTS balingiz">
+<input id="ielts_goal" placeholder="Maqsad IELTS balingiz">
+
+<button onclick="send()">Jo‘natish</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function send(){
+    let name=document.getElementById("name").value;
+    let phone=document.getElementById("phone").value;
+    let city=document.getElementById("city").value;
+    let now=document.getElementById("ielts_now").value;
+    let goal=document.getElementById("ielts_goal").value;
+
+    if(name=="" || phone==""){
+        alert("Iltimos, Ism va Telefon raqam kiriting");
+        return;
+    }
+
+    // TELEGRAMGA YUBORISH
+    let token="BOT_TOKEN";   // <-- sizning bot token
+    let chat_id="CHAT_ID";   // <-- sizning chat ID
+
+    let text=
+    "📥 New Student:%0A"+
+    "👤 Name: "+name+"%0A"+
+    "📞 Phone: "+phone+"%0A"+
+    "📍 City: "+city+"%0A"+
+    "📊 IELTS Now: "+now+"%0A"+
+    "🎯 IELTS Goal: "+goal;
+
+    fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${text}`)
+    .then(()=>{
+        document.getElementById("result").innerHTML="✅ Yuborildi! 3 soniyadan keyin sahifa yopiladi yoki boshqa sahifaga o‘tadi.";
+        setTimeout(()=>{
+            window.location.href="https://www.google.com"; // shu yerga boshqa saytni qo‘ying
+        },3000);
+    })
+    .catch(()=>{
+        document.getElementById("result").innerHTML="❌ Yuborishda xatolik yuz berdi";
+    });
+}
+</script>
+
+</body>
+</html>
